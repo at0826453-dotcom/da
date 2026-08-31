@@ -117,11 +117,26 @@ function decorateButtons(main) {
  * Decorates the main element.
  * @param {Element} main The main element
  */
+/**
+ * Moves the reviews carousel (tabs-testimonial) section up so it sits directly
+ * before the first columns-media section (i.e. just under the
+ * "Celebrated reviews" heading, between the hero and the first columns-media).
+ * @param {Element} main The main element
+ */
+function reorderReviews(main) {
+  const reviews = main.querySelector('.tabs-testimonial')?.closest('.section');
+  const firstColumns = main.querySelector('.columns-media')?.closest('.section');
+  if (reviews && firstColumns && reviews !== firstColumns) {
+    firstColumns.before(reviews);
+  }
+}
+
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  reorderReviews(main);
   decorateBlocks(main);
   decorateButtons(main);
 }
