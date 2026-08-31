@@ -1,0 +1,68 @@
+.cards-icon {
+  --cards-icon-navy: #12303f;
+  --cards-icon-blue: #0f78b4;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.cards-icon .cards-icon-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px 28px;
+  box-shadow: 0 6px 22px rgb(0 0 0 / 6%);
+}
+
+/* icon */
+.cards-icon .cards-icon-visual {
+  margin-bottom: 28px;
+}
+
+.cards-icon .cards-icon-glyph {
+  display: block;
+  width: 40px;
+  height: 40px;
+  background-color: var(--cards-icon-blue);
+  mask: var(--cards-icon-src) center / contain no-repeat;
+}
+
+/* keep any authored image icons neatly sized */
+.cards-icon .cards-icon-visual img,
+.cards-icon .cards-icon-visual svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* content */
+.cards-icon .cards-icon-content h3 {
+  margin: 0 0 14px;
+  color: var(--cards-icon-navy);
+  font-family: var(--body-font-family);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.cards-icon .cards-icon-content p {
+  margin: 0;
+  color: #4a5560;
+  font-size: var(--body-font-size-s);
+  line-height: 1.6;
+}
+
+@media (width >= 600px) {
+  .cards-icon {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-icon {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+}
