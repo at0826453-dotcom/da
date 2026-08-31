@@ -22,7 +22,7 @@ const MENU = [
 
 const TOOLS = {
   contact: { text: 'Contact Us', href: '/contact-us' },
-  phone: { text: '1300 946 108', href: 'tel:1300946108' },
+  phone: { text: '1300 945 923', href: 'tel:1300945923' },
 };
 
 function closeOnEscape(e) {
