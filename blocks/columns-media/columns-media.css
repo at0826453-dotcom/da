@@ -1,0 +1,115 @@
+.columns-media > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+/* media cell */
+.columns-media .columns-media-visual {
+  margin: 0;
+}
+
+.columns-media .columns-media-visual picture {
+  display: block;
+}
+
+.columns-media .columns-media-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  object-fit: cover;
+}
+
+/* content cell */
+.columns-media .columns-media-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.columns-media .columns-media-content h2,
+.columns-media .columns-media-content h3 {
+  margin: 0;
+  color: var(--header-brand-color, #12303f);
+  font-family: var(--body-font-family);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.columns-media .columns-media-content h2 {
+  font-size: clamp(30px, 4vw, 44px);
+}
+
+.columns-media .columns-media-content p {
+  margin: 0;
+  color: #4a5560;
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+}
+
+/* action buttons */
+.columns-media .columns-media-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.columns-media .columns-media-actions a.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--header-accent-color, #0f78b4);
+  color: #fff;
+  border: 2px solid var(--header-accent-color, #0f78b4);
+}
+
+.columns-media .columns-media-actions a.button:hover {
+  background: var(--header-brand-color, #12303f);
+  border-color: var(--header-brand-color, #12303f);
+}
+
+.columns-media .columns-media-actions a.button.secondary {
+  background: transparent;
+  color: var(--header-accent-color, #0f78b4);
+  border: 2px solid rgb(15 120 180 / 45%);
+}
+
+.columns-media .columns-media-actions a.button.secondary:hover {
+  background: var(--header-accent-color, #0f78b4);
+  color: #fff;
+  border-color: var(--header-accent-color, #0f78b4);
+}
+
+/* phone icon on tel button */
+.columns-media .columns-media-actions a.columns-media-phone::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background-color: currentcolor;
+  mask: url('/icons/phone.svg') center / contain no-repeat;
+}
+
+@media (width >= 900px) {
+  .columns-media > div {
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  /* media-right variant places the image after the content */
+  .columns-media.media-right .columns-media-visual {
+    order: 2;
+  }
+}
