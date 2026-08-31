@@ -1,20 +1,203 @@
 footer {
-  background-color: var(--light-color);
+  --footer-navy: #12303f;
+  --footer-blue: #0f78b4;
+  --footer-muted: #4a5560;
+  --footer-border: #e5e7eb;
+
+  background-color: #fff;
   font-size: var(--body-font-size-xs);
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+/* hide the boilerplate copyright/link content — the branded design replaces it */
+footer :where(.footer .section) {
+  display: none;
 }
 
-footer .footer p {
+footer .footer-design {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px 32px;
+  color: var(--footer-navy);
+}
+
+/* brand logo */
+footer .footer-brand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+footer .footer-logo {
+  width: auto;
+  height: 68px;
+}
+
+/* InvoCare banner */
+footer .footer-invocare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 24px;
+  border-radius: 8px;
+  background: #eef6fb;
+  font-size: var(--body-font-size-s);
+  color: var(--footer-navy);
+}
+
+footer .footer-invocare-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: var(--body-font-size-m);
+}
+
+footer .footer-invocare-mark {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid var(--footer-navy);
+  box-sizing: border-box;
+}
+
+footer .footer-invocare-tag {
+  color: var(--footer-muted);
+}
+
+/* link columns */
+footer .footer-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px 24px;
+  margin-top: 48px;
+}
+
+footer .footer-col-title {
+  margin: 0 0 20px;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-weight: 700;
+  color: var(--footer-navy);
+}
+
+footer .footer-col ul {
+  list-style: none;
   margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+footer .footer-col a {
+  color: var(--footer-muted);
+  text-decoration: none;
+  font-size: var(--body-font-size-s);
+}
+
+footer .footer-col a:hover {
+  color: var(--footer-blue);
+  text-decoration: underline;
+}
+
+footer .footer-payment p {
+  margin: 0 0 20px;
+  color: var(--footer-muted);
+  font-size: var(--body-font-size-s);
+  line-height: 1.6;
+}
+
+footer .footer-payment-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 1.5px solid var(--footer-blue);
+  color: var(--footer-navy);
+  font-weight: 600;
+  font-size: var(--body-font-size-s);
+  text-decoration: none;
+}
+
+footer .footer-payment-btn:hover {
+  background: var(--footer-blue);
+  color: #fff;
+}
+
+/* ABN divider row */
+footer .footer-abn {
+  margin-top: 40px;
+  padding: 28px 0;
+  border-top: 1px solid var(--footer-border);
+  border-bottom: 1px solid var(--footer-border);
+  text-align: center;
+  color: var(--footer-muted);
+  font-size: var(--body-font-size-s);
+}
+
+/* bottom row */
+footer .footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  padding-top: 28px;
+}
+
+footer .footer-copyright {
+  margin: 0;
+  color: var(--footer-muted);
+  font-size: var(--body-font-size-s);
+}
+
+footer .footer-social {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+footer .footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--footer-navy);
+  text-decoration: none;
+  font-size: var(--body-font-size-s);
+}
+
+footer .footer-social-icon {
+  width: 22px;
+  height: 22px;
+  background-color: var(--footer-blue);
+  mask: var(--footer-social-icon) center / contain no-repeat;
+}
+
+footer .footer-social-link:hover span:last-child {
+  text-decoration: underline;
+}
+
+@media (width >= 600px) {
+  footer .footer-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer .footer-design {
+    padding: 64px 32px 40px;
+  }
+
+  footer .footer-columns {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+
+  footer .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
   }
 }
