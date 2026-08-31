@@ -32,6 +32,45 @@ function buildHeroBlock(main) {
 }
 
 /**
+ * Builds the intro block from the default-content text that sits between the
+ * hero and the first block on the page (a lead statement and a subheading).
+ * @param {Element} main The container element
+ */
+function buildIntroBlock(main) {
+  const sections = [...main.children];
+  // the hero lives in the first top-level section
+  const heroEl = main.querySelector('.hero-split, .hero');
+  const heroSection = sections.find((s) => s.contains(heroEl));
+  if (!heroSection) return;
+
+  // gather the plain-text sections that follow the hero, up to the first block
+  const intro = [];
+  let node = heroSection.nextElementSibling;
+  while (node) {
+    if (node.querySelector('div[class]')) break; // stop at the first authored block
+    const lead = node.querySelector(':scope > p');
+    const sub = node.querySelector(':scope > h1, :scope > h2, :scope > h3');
+    if (lead || sub) intro.push({ section: node, lead, sub });
+    node = node.nextElementSibling;
+  }
+  if (!intro.length) return;
+
+  const lead = intro.find((i) => i.lead)?.lead;
+  const sub = intro.find((i) => i.sub)?.sub;
+  if (!lead && !sub) return;
+
+  const elems = [];
+  if (lead) elems.push(lead);
+  if (sub) elems.push(sub);
+
+  const section = document.createElement('div');
+  section.append(buildBlock('intro', { elems }));
+  intro[0].section.replaceWith(section);
+  // remove any now-empty leftover sections
+  intro.slice(1).forEach((i) => i.section.remove());
+}
+
+/**
  * load fonts.css and set a session storage flag
  */
 async function loadFonts() {
@@ -68,6 +107,7 @@ function buildAutoBlocks(main) {
     }
 
     buildHeroBlock(main);
+    buildIntroBlock(main);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
