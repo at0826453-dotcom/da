@@ -1,9 +1,64 @@
 /* header and nav layout */
+:root {
+  --header-brand-color: #1b4d6b;
+  --header-accent-color: #0f78b4;
+  --header-notice-bg: #eef6fb;
+  --header-border-color: #e5e7eb;
+}
+
 header .nav-wrapper {
   background-color: var(--background-color);
   width: 100%;
   z-index: 2;
   position: fixed;
+  top: 0;
+  left: 0;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 6%);
+}
+
+/* top notice strip */
+header .nav-notice {
+  background-color: var(--header-notice-bg);
+  border-bottom: 1px solid var(--header-border-color);
+  font-family: var(--body-font-family);
+}
+
+header .nav-notice-inner {
+  max-width: 1264px;
+  margin: 0 auto;
+  padding: 8px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--header-brand-color);
+}
+
+header .nav-notice-inner::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background-color: var(--header-accent-color);
+  mask: url('/icons/calendar.svg') center / contain no-repeat;
+  flex: 0 0 auto;
+}
+
+header .nav-notice-text {
+  color: var(--header-brand-color);
+}
+
+header .nav-notice-link {
+  color: var(--header-brand-color);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+header .nav-notice-link:hover {
+  color: var(--header-accent-color);
 }
 
 header nav {
@@ -15,7 +70,7 @@ header nav {
   align-items: center;
   gap: 0 24px;
   margin: auto;
-  max-width: 1248px;
+  max-width: 1264px;
   height: var(--nav-height);
   padding: 0 24px;
   font-family: var(--body-font-family);
@@ -25,22 +80,24 @@ header nav[aria-expanded='true'] {
   grid-template:
     'hamburger brand' var(--nav-height)
     'sections sections' 1fr
-    'tools tools' var(--nav-height) / auto 1fr;
+    'tools tools' auto / auto 1fr;
   overflow-y: auto;
   min-height: 100dvh;
 }
 
 @media (width >= 900px) {
   header .nav-wrapper {
-    position: relative;
+    position: fixed;
   }
 
   header nav {
     display: flex;
-    justify-content: space-between;
-    gap: 0 32px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0 40px;
     max-width: 1264px;
     padding: 0 32px;
+    height: 88px;
   }
 
   header nav[aria-expanded='true'] {
@@ -73,7 +130,7 @@ header nav .nav-hamburger button {
   border-radius: 0;
   padding: 0;
   background-color: var(--background-color);
-  color: inherit;
+  color: var(--header-brand-color);
   overflow: initial;
   text-overflow: initial;
   white-space: initial;
@@ -142,15 +199,27 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 /* brand */
 header .nav-brand {
   grid-area: brand;
-  flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
-  font-weight: 700;
-  line-height: 1;
+  display: flex;
+  align-items: center;
 }
 
-header nav .nav-brand img {
-  width: 128px;
-  height: auto;
+header .nav-brand .default-content-wrapper,
+header .nav-brand p {
+  margin: 0;
+  line-height: 0;
+}
+
+header nav .nav-brand img,
+header nav .nav-brand .nav-logo {
+  width: auto;
+  height: 46px;
+}
+
+@media (width >= 900px) {
+  header nav .nav-brand img,
+  header nav .nav-brand .nav-logo {
+    height: 56px;
+  }
 }
 
 /* sections */
@@ -175,6 +244,12 @@ header nav .nav-sections ul {
 
 header nav .nav-sections ul > li {
   font-weight: 500;
+  padding: 12px 0;
+}
+
+header nav .nav-sections ul > li a:any-link {
+  color: var(--header-brand-color);
+  text-decoration: none;
 }
 
 header nav .nav-sections ul > li > ul {
@@ -198,7 +273,7 @@ header nav .nav-sections ul > li > ul > li {
 
   header nav .nav-sections .nav-drop {
     position: relative;
-    padding-right: 16px;
+    padding-right: 20px;
     cursor: pointer;
   }
 
@@ -206,31 +281,39 @@ header nav .nav-sections ul > li > ul > li {
     content: '';
     display: inline-block;
     position: absolute;
-    top: 0.5em;
-    right: 2px;
+    top: 0.35em;
+    right: 4px;
     transform: rotate(135deg);
-    width: 6px;
-    height: 6px;
-    border: 2px solid currentcolor;
+    width: 7px;
+    height: 7px;
+    border: 2px solid var(--header-accent-color);
     border-radius: 0 1px 0 0;
     border-width: 2px 2px 0 0;
   }
 
   header nav .nav-sections .nav-drop[aria-expanded='true']::after {
     top: unset;
-    bottom: 0.5em;
+    bottom: 0.35em;
     transform: rotate(315deg);
   }
 
   header nav .nav-sections ul {
     display: flex;
-    gap: 24px;
+    align-items: center;
+    gap: 32px;
     margin: 0;
+    font-size: var(--body-font-size-s);
+    font-weight: 500;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li {
     flex: 0 1 auto;
     position: relative;
+    padding: 0;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li a:hover {
+    color: var(--header-accent-color);
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul {
@@ -241,24 +324,15 @@ header nav .nav-sections ul > li > ul > li {
   header nav .nav-sections .default-content-wrapper > ul > li[aria-expanded='true'] > ul {
     display: block;
     position: absolute;
-    left: -24px;
-    width: 200px;
-    top: 150%;
-    padding: 16px;
-    background-color: var(--light-color);
+    left: -16px;
+    width: 220px;
+    top: calc(100% + 16px);
+    padding: 12px 16px;
+    background-color: var(--background-color);
+    border: 1px solid var(--header-border-color);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 10%);
     white-space: initial;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 16px;
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--light-color);
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
@@ -269,4 +343,71 @@ header nav .nav-sections ul > li > ul > li {
 /* tools */
 header nav .nav-tools {
   grid-area: tools;
+}
+
+header nav .nav-tools .default-content-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+header nav .nav-tools .button-container {
+  margin: 0;
+}
+
+header nav .nav-tools a.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: var(--header-accent-color);
+  color: #fff;
+  border: 2px solid var(--header-accent-color);
+}
+
+header nav .nav-tools a.button:hover {
+  background-color: var(--header-brand-color);
+  border-color: var(--header-brand-color);
+}
+
+header nav .nav-tools a.button.secondary {
+  background-color: transparent;
+  color: var(--header-accent-color);
+  border: 2px solid var(--header-accent-color);
+}
+
+header nav .nav-tools a.button.secondary:hover {
+  background-color: var(--header-accent-color);
+  color: #fff;
+}
+
+/* phone icon before the filled phone button */
+header nav .nav-tools a.button[href^='tel:']::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-color: currentcolor;
+  mask: url('/icons/phone.svg') center / contain no-repeat;
+}
+
+/* stack tools within mobile menu */
+@media (width < 900px) {
+  header nav .nav-tools .default-content-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 0 24px;
+  }
+
+  header nav .nav-tools a.button {
+    justify-content: center;
+    width: 100%;
+  }
 }
