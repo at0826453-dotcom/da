@@ -1,0 +1,104 @@
+.cards-pricing {
+  --pricing-blue: #0f78b4;
+  --pricing-navy: #12303f;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.cards-pricing .cards-pricing-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 18px;
+  padding: 36px 32px;
+  box-shadow: 0 8px 26px rgb(0 0 0 / 7%);
+}
+
+/* dove icon */
+.cards-pricing .cards-pricing-icon {
+  display: block;
+  width: 40px;
+  height: 32px;
+  margin-bottom: 24px;
+  background: url('/icons/dove.svg') left center / contain no-repeat;
+}
+
+.cards-pricing .cards-pricing-card h3 {
+  margin: 0 0 16px;
+  color: var(--pricing-navy);
+  font-family: var(--body-font-family);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.cards-pricing .cards-pricing-card p {
+  margin: 0 0 12px;
+  color: #4a5560;
+  font-size: var(--body-font-size-s);
+  line-height: 1.6;
+}
+
+/* push the buttons to the bottom so cards align */
+.cards-pricing .cards-pricing-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.cards-pricing .cards-pricing-actions a.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 15px 28px;
+  border-radius: 999px;
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--pricing-blue);
+  color: #fff;
+  border: 2px solid var(--pricing-blue);
+}
+
+.cards-pricing .cards-pricing-actions a.button:hover {
+  background: var(--pricing-navy);
+  border-color: var(--pricing-navy);
+}
+
+.cards-pricing .cards-pricing-actions a.button.secondary {
+  background: transparent;
+  color: var(--pricing-navy);
+  border: 2px solid rgb(15 120 180 / 45%);
+}
+
+.cards-pricing .cards-pricing-actions a.button.secondary:hover {
+  background: var(--pricing-blue);
+  color: #fff;
+  border-color: var(--pricing-blue);
+}
+
+/* phone icon on the outlined button */
+.cards-pricing .cards-pricing-actions a.cards-pricing-phone::before {
+  content: '';
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  background-color: currentcolor;
+  mask: url('/icons/phone.svg') center / contain no-repeat;
+}
+
+@media (width >= 900px) {
+  .cards-pricing {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
